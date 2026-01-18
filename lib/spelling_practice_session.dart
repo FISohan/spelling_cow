@@ -5,12 +5,15 @@ class SpellingPracticeSession extends StatefulWidget {
   final String word;
   final VoidCallback onNext;
   final VoidCallback onPrev;
+  final VoidCallback onSubmit;
+    final TextEditingController userInput = TextEditingController();
 
-  const SpellingPracticeSession({
+   SpellingPracticeSession({
     super.key,
     required this.word,
     required this.onNext,
-    required this.onPrev,
+    required this.onPrev, 
+    required this.onSubmit,
   });
 
   @override
@@ -19,7 +22,6 @@ class SpellingPracticeSession extends StatefulWidget {
 }
 
 class _SpellingPracticeSessionState extends State<SpellingPracticeSession> {
-  final TextEditingController userInput = TextEditingController();
 
   final FlutterTts flutterTts = FlutterTts();
 
@@ -156,6 +158,8 @@ class _SpellingPracticeSessionState extends State<SpellingPracticeSession> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Spelling Practice'),
+        centerTitle: true,
+        leading: IconButton(onPressed: widget.onSubmit, icon: Icon(Icons.done)),
         actions: [
           IconButton(
             icon: const Icon(Icons.settings),
@@ -189,7 +193,7 @@ class _SpellingPracticeSessionState extends State<SpellingPracticeSession> {
             children: [
               Padding(
                 padding: const EdgeInsets.all(20.0),
-                child: TextField(controller: userInput, textAlign: .center),
+                child: TextField(controller: widget.userInput, textAlign: .center),
               ),
               Text("Spell the word(${widget.word}) you heard"),
             ],
